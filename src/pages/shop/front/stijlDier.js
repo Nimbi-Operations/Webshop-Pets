@@ -4,3 +4,4 @@ export { DierProductGrid } from './DierCards';
 export { DierProductView } from './DierProduct';
 export { renderDierSection, DIER_SECTION_TYPES } from './DierSections';
 export { dierCss as css } from './dierCss';
+export { keuzeNaam } from './dierKit';

@@ -73,7 +73,7 @@ export function dierCss(s) {
     + `${s} .shop-dier-tabbar [aria-current="page"],${s} .shop-dier-tabbar [aria-expanded="true"]{color:var(--shop-primary)}`
     + `${s} .shop-dier-tabbar [aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--shop-primary)}`
     + `${s} .shop-dier-tabbar .shop-dier-count{top:4px;right:calc(50% - 22px)}`
-    + `body:has(${s} .shop-dier-tabbar){padding-bottom:calc(62px + env(safe-area-inset-bottom))}}`
+    + `${s} .shop-dier-footer{padding-bottom:calc(62px + env(safe-area-inset-bottom))}}`
     + `@media (max-width:640px){${s} .shop-dier-hide-sm{display:none!important}${s} .shop-dier-wrap{padding:0 16px}}`
 
     // ── Venster Mijn dier ──
@@ -221,7 +221,7 @@ export function dierCss(s) {
     + `${s} .shop-dier-stickybuy button{flex:none;height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--shop-primary);color:var(--shop-button-text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}`
     + `body:has(${s} .shop-dier-stickybuy.is-on){padding-bottom:calc(72px + env(safe-area-inset-bottom))}}`
     + `@media (max-width:800px){${s} .shop-dier-stickybuy.is-on{bottom:calc(62px + env(safe-area-inset-bottom));padding-bottom:10px;box-shadow:none}`
-    + `body:has(${s} .shop-dier-stickybuy.is-on){padding-bottom:calc(134px + env(safe-area-inset-bottom))}}`
+    + `body:has(${s} .shop-dier-stickybuy.is-on){padding-bottom:0}${s}:has(.shop-dier-stickybuy.is-on) .shop-dier-footer{padding-bottom:calc(134px + env(safe-area-inset-bottom))}}`
     + `${s} .shop-dier-addrow select{width:74px;height:54px;border:1px solid var(--shop-border);border-radius:999px;padding:0 14px;background:var(--shop-bg);color:var(--shop-text);font:inherit;font-size:16px}`
     + `${s} .shop-dier-add{flex:1;height:54px;border:0;border-radius:999px;background:var(--shop-primary);color:var(--shop-button-text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}`
     + `${s} .shop-dier-add:hover{background:color-mix(in srgb,var(--shop-primary) 86%,#000)}`

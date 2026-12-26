@@ -14,14 +14,10 @@ import { tShop } from './shopTexts';
 import { productPath } from '../productPath';
 import { productAlt } from '../legal/a11y';
 
-/** Laagste prijs per kilo over de inhouden (vanafprijs bij de kleinste, hoogste prijs bij de grootste), of null. */
+/** Prijs per kilo bij de getoonde prijs. Dat is de laagste prijs, dus die van de kleinste inhoud. Zonder gewicht null. */
 export function cardPerKg(p) {
   const kgs = (p?.sizes || []).map(weightKg).filter((n) => n > 0);
-  if (!kgs.length || !(Number(p.price) > 0)) return null;
-  const lo = Math.min(...kgs); const hi = Math.max(...kgs);
-  const options = [Number(p.price) / lo];
-  if (Number(p.price_max) > 0 && hi > lo) options.push(Number(p.price_max) / hi);
-  return Math.min(...options);
+  return kgs.length && Number(p.price) > 0 ? Number(p.price) / Math.min(...kgs) : null;
 }
 
 export function DierCard({ p, i = 0, go, onPick = null, root = '', money, fit = null }) {
@@ -63,7 +59,7 @@ export function DierCard({ p, i = 0, go, onPick = null, root = '', money, fit = 
             {oldPrice && <s className="shop-dier-old"><span className="shop-sr-only">{tNL("Oude prijs")} </span>{money(p.list_price)}</s>}
           </span>
         </span>
-        {(perKg != null || content) && <span className="shop-dier-card-content">{perKg != null ? <>{from && `${tNL("vanaf")} `}{tNLt`${money(perKg)} per kg`}</> : content}</span>}
+        {(perKg != null || content) && <span className="shop-dier-card-content">{perKg != null ? tNLt`${money(perKg)} per kg` : content}</span>}
         {st !== 'in' && <span className="shop-dier-card-stock">{stockLabel(st)}</span>}
       </div>
     </a>

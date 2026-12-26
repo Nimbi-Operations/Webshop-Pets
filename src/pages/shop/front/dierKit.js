@@ -22,6 +22,9 @@ export function weightKg(size) {
   const kg = m[3].startsWith('k') ? n : n / 1000;
   return kg > 0 && Number.isFinite(kg) ? Math.round(kg * 1000) / 1000 : null;
 }
+/** Naam van de keuze op de productpagina: gewichten heten Inhoud, een halsband heeft een maat. */
+export const keuzeNaam = (maten) => ((maten || []).some((x) => weightKg(x)) ? tNL("Inhoud") : tNL("Maat"));
+
 /** Prijs per kilo (afgerond op centen) of null. */
 export function pricePerKg(price, size) {
   const kg = weightKg(size);
