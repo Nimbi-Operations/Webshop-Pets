@@ -9,12 +9,13 @@ import React, { useContext, useEffect, useId, useRef, useState } from 'react';
 import { tNL, tNLt } from '../../../i18n/tNL';
 import { ProIcon } from './ProIcons';
 import { returnCheckText } from '../levering';
-import { tShop } from './shopTexts';
+import { tShop, winkelWoord } from './shopTexts';
 import { trailOf } from './dierKit';
 import { nodeSlug } from './themeKit';
-import { ShopLook } from './proKit';
+import { ShopLook, aantalProducten } from './proKit';
 import { PetFinder, PetPassport } from './DierPet';
 import { useDierProfiel, petName, soortOf } from './dierProfiel';
+import { kies, nieuw } from './vorm'; // vorige of nieuwe vorm van de winkel
 
 const nav = (go, to, after) => (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); after?.(); go(to); };
 
@@ -22,11 +23,12 @@ const nav = (go, to, after) => (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey
 export function DierHeaderIcons({ root, go, wishCount = 0, cartCount = 0, accountLabel = null }) {
   return (
     <nav aria-label={tNL("Mijn winkel")} className="shop-dier-icons">
-      <a href={`${root}/account`} className="shop-dier-icon shop-dier-hide-sm" onClick={nav(go, '/account')}>
+      {/* Onder 1500 px staat er alleen een pictogram: de naam staat daarom altijd in aria-label. */}
+      <a href={`${root}/account`} className="shop-dier-icon shop-dier-hide-sm" onClick={nav(go, '/account')} aria-label={accountLabel || tNL("Inloggen")}>
         <ProIcon name="user" size={20} /><span>{accountLabel || tNL("Inloggen")}</span>
       </a>
       <a href={`${root}/verlanglijst`} className="shop-dier-icon shop-dier-hide-sm" onClick={nav(go, '/verlanglijst')}
-        aria-label={wishCount > 0 ? tNLt`Verlanglijst, ${wishCount} producten` : undefined}>
+        aria-label={wishCount > 0 ? tNLt`Verlanglijst, ${wishCount} producten` : tNL("Verlanglijst")}>
         <ProIcon name="heart" size={20} /><span>{tNL("Verlanglijst")}</span>
       </a>
       <a href={`${root}/winkelwagen`} className="shop-dier-icon shop-dier-cart" onClick={nav(go, '/winkelwagen')} aria-label={tNLt`Winkelwagen, ${cartCount} artikelen`}>
@@ -93,7 +95,7 @@ export function DierTabBar({ root = '', go, onPet, onSearch, searchOpen = false,
       <a href={root || '/'} onClick={nav(go, '/')} aria-current={here === (root || '').replace(/\/+$/, '') ? 'page' : undefined}><TabIcon name="home" /><span>{tNL("Home")}</span></a>
       <button type="button" onClick={onPet} aria-haspopup="dialog"><TabIcon name="paw" /><span>{petLabel}</span></button>
       <button type="button" onClick={onSearch} aria-expanded={searchOpen} aria-controls="shop-dier-search"><TabIcon name="search" /><span>{tNL("Zoeken")}</span></button>
-      <a href={`${root}/abonnementen`} onClick={nav(go, '/abonnementen')} aria-current={at('/abonnementen')}><TabIcon name="repeat" /><span>{tNL("Vaste levering")}</span></a>
+      <a href={`${root}/abonnementen`} onClick={nav(go, '/abonnementen')} aria-current={at('/abonnementen')}><TabIcon name="repeat" /><span>{winkelWoord("Vaste levering", 'menu')}</span></a>
       <a href={`${root}/winkelwagen`} onClick={nav(go, '/winkelwagen')} aria-current={at('/winkelwagen')} aria-label={tNLt`Mandje, ${count} artikelen`}>
         <TabIcon name="bag" /><span>{tNL("Mandje")}</span>{count > 0 && <b className="shop-dier-count" aria-hidden="true">{count > 99 ? '99+' : count}</b>}
       </a>
@@ -257,7 +259,7 @@ export function DierCategoryHead({ tree, path, title, total, attrs = [], attr = 
   const counts = useQuickCounts(api, path, groups);
   const [pet] = useDierProfiel(root);
   // Alleen keuzes die in deze categorie voorkomen (de kenmerken van /attributes gelden voor de hele winkel).
-  const quick = groups.map((a) => ({ ...a, values: a.values.slice(0, 6).filter((v) => !counts || counts.get(`${a.key}=${v.value}`) !== 0) }))
+  const quick = groups.map((a) => ({ ...a, values: a.values.slice(0, 6).filter((v) => kies(!counts, !counts || attr === `${a.key}=${v.value}`) || (nieuw() ? !(counts.get(`${a.key}=${v.value}`) < 2) : counts.get(`${a.key}=${v.value}`) !== 0)) })) // één product is geen keuze
     .filter((a) => a.values.length > 1 || (a.values.length === 1 && attr === `${a.key}=${a.values[0].value}`));
   // Voor Max: de leeftijdswaarde met de meeste producten die bij het dier past, als het dier bij deze categorie hoort.
   const rootName = String((trail && trail[0]?.name) || path || '').split('>')[0].trim().toLowerCase();
@@ -279,7 +281,7 @@ export function DierCategoryHead({ tree, path, title, total, attrs = [], attr = 
       </nav>
       <div className="shop-dier-cathead-title">
         <h1>{node ? tShop(node.name) : title}</h1>
-        {total != null && <span>{tNLt`${total} producten`}</span>}
+        {total != null && <span>{nieuw() ? aantalProducten(total) : tNLt`${total} producten`}</span>}
       </div>
       {waiting && (
         <div className="shop-dier-choices" aria-hidden="true" style={{ visibility: 'hidden' }}>
@@ -309,7 +311,7 @@ export function DierCategoryHead({ tree, path, title, total, attrs = [], attr = 
                   const n = counts?.get(val);
                   return (
                     <button key={v.value} type="button" aria-pressed={on} onClick={() => setAttr(on ? '' : val)}>
-                      <b>{tShop(v.value)}</b>{typeof n === 'number' && <span>{tNLt`${n} producten`}</span>}
+                      <b>{tShop(v.value)}</b>{typeof n === 'number' && <span>{nieuw() ? aantalProducten(n) : tNLt`${n} producten`}</span>}
                     </button>
                   );
                 })}

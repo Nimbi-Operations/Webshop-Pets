@@ -4,12 +4,15 @@
 // (--shop-*), zodat de winkelier kleuren en letters zelf kan aanpassen. Alleen geladen als het thema iets van
 // de stijl Dier gebruikt (themeKit.themeCss, usesDier).
 
-export function dierCss(s) {
+import { vormWaarden } from './vormCss';
+
+export function dierCss(s, nieuw = false) {
   const head = 'font-family:var(--shop-font-heading);font-weight:600;letter-spacing:-.015em;font-optical-sizing:auto';
   const soft = 'color-mix(in srgb,var(--shop-primary) 7%,var(--shop-bg))';
   return ''
     // ── Algemeen ──
-    + `${s} .shop-dier-wrap{max-width:var(--shop-max);margin:0 auto;padding:0 16px;box-sizing:content-box}`
+    + (nieuw ? `${s}{--pro-r:var(--shop-radius,0px)}`
+      + `${s} .shop-dier-wrap{max-width:var(--shop-max);margin:0 auto;padding:0 16px;box-sizing:border-box}` : `${s} .shop-dier-wrap{max-width:var(--shop-max);margin:0 auto;padding:0 16px;box-sizing:content-box}`)
     + `${s} .shop-dier-h2{${head};font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin:0 0 24px}`
     + `${s} .shop-dier-btn{display:inline-flex;align-items:center;gap:10px;background:var(--shop-primary);color:var(--shop-button-text);border:1px solid var(--shop-primary);`
     + 'padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s ease}'
@@ -24,7 +27,7 @@ export function dierCss(s) {
     // ── Kop: één smalle regel; telefoon: dieren als veegrij en een tabbalk onderin ──
     + `${s} .shop-dier-header{position:relative;background:var(--shop-bg);border-bottom:1px solid var(--shop-border);z-index:30}`
     + `${s} .shop-dier-header[data-sticky="1"]{position:sticky;top:0}`
-    + `${s} .shop-dier-bar{max-width:var(--shop-max);margin:0 auto;padding:8px 16px;box-sizing:content-box;display:flex;align-items:center;gap:18px;min-height:56px}`
+    + (nieuw ? `${s} .shop-dier-bar{max-width:var(--shop-max);margin:0 auto;padding:8px 16px;box-sizing:border-box;display:flex;align-items:center;gap:18px;min-height:56px}` : `${s} .shop-dier-bar{max-width:var(--shop-max);margin:0 auto;padding:8px 16px;box-sizing:content-box;display:flex;align-items:center;gap:18px;min-height:56px}`)
     + `${s} .shop-dier-brand{flex:none}${s} .shop-dier-brand a{color:var(--shop-text)}${s} .shop-dier-brand a span{${head};font-size:23px!important;font-weight:650!important}`
     + `${s} .shop-dier-brand img{max-height:36px;width:auto}`
     + `${s} .shop-dier-nav{flex:none}${s} .shop-dier-nav>ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}`
@@ -96,7 +99,7 @@ export function dierCss(s) {
     + `${s} .shop-dier-hero.is-plain{min-height:0}${s} .shop-dier-hero.is-plain .shop-dier-hero-panel{max-width:760px;background:transparent}`
     + `${s} .shop-dier-hero-title{${head};font-size:clamp(36px,4.4vw,60px);line-height:1.02;letter-spacing:-.025em;margin:0 0 16px;color:var(--shop-text)}`
     + `${s} .shop-dier-hero-text{font-size:17px;line-height:1.55;color:var(--shop-muted);margin:0 0 26px;max-width:40ch}`
-    + `@media (max-width:700px){${s} .shop-dier-hero{display:block;min-height:0!important;margin-bottom:44px;background:none}`
+    + `@media (max-width:${nieuw ? 1000 : 700}px){${s} .shop-dier-hero{display:block;min-height:0!important;margin-bottom:44px;background:none}`
     + `${s} .shop-dier-hero-img{position:static;aspect-ratio:4 / 3;height:auto}`
     + `${s} .shop-dier-hero-panel{margin:0;max-width:none;border-radius:0;padding:24px 16px 4px}${s} .shop-dier-hero-title{font-size:clamp(30px,9vw,38px)}}`
 
@@ -176,8 +179,9 @@ export function dierCss(s) {
     + `@media (max-width:640px){${s} .shop-dier-subcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}${s} .shop-dier-subcats::-webkit-scrollbar{display:none}`
     + `${s} .shop-dier-subcats a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}`
     + `${s} .shop-dier-choices{display:block}${s} .shop-dier-forpet{width:100%;margin-bottom:14px}${s} .shop-dier-choice{margin-bottom:14px}`
-    + `${s} .shop-dier-choice>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}${s} .shop-dier-choice>div::-webkit-scrollbar{display:none}`
-    + `${s} .shop-dier-choice button{flex:none;min-width:116px}}`
+      + `${s} .shop-dier-choice>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}${s} .shop-dier-choice>div::-webkit-scrollbar{display:none}`
+      + `${s} .shop-dier-choice button{flex:none;min-width:116px}`
+    + (nieuw ? `${s} .shop-dier-choices{margin:0 0 6px}${s} .shop-dier-choice{margin-bottom:12px}${s} .shop-dier-choice-label{margin:0 0 4px}${s} .shop-dier-choice button{min-height:44px;min-width:0;flex-direction:row;align-items:baseline;gap:6px;padding:10px 16px}${s} .shop-dier-choice button b{font-size:15px}}` : '}')
 
     // ── Productpagina ──
     + `${s} .shop-dier-pdp{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:60px;align-items:start}`
@@ -194,10 +198,10 @@ export function dierCss(s) {
     + `${s} .shop-dier-profile>div{flex:1 1 0;min-width:0;padding:10px 14px;border-left:1px solid var(--shop-border)}${s} .shop-dier-profile>div:first-child{border-left:0}`
     + `${s} .shop-dier-profile dt{font-size:12px;color:var(--shop-muted)}${s} .shop-dier-profile dd{margin:2px 0 0;font-size:15px;font-weight:600}`
     + `${s} .shop-dier-lead{font-size:16px;line-height:1.6;color:var(--shop-muted);margin:0}`
-    + `${s} .shop-dier-lead a{color:var(--shop-text)}`
+    + `${s} .shop-dier-lead a{color:var(--shop-text);text-decoration:underline;text-underline-offset:2px}`
     + `${s} .shop-dier-price{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}`
     + `${s} .shop-dier-price-now{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}${s} .shop-dier-price-now.is-sale{color:var(--shop-sale)}`
-    + `${s} .shop-dier-price-now small{font-size:15px;font-weight:500;color:var(--shop-muted)}`
+    + (nieuw ? `${s} .shop-dier-price-now small{margin-right:.2em;font-size:15px;font-weight:500;color:var(--shop-muted)}` : `${s} .shop-dier-price-now small{font-size:15px;font-weight:500;color:var(--shop-muted)}`)
     + `${s} .shop-dier-price .shop-dier-old{font-size:17px;margin:0}${s} .shop-dier-perkg{font-size:14px;color:var(--shop-muted)}`
     + `${s} .shop-dier-sizes{border:0;margin:0;padding:0;min-width:0}`
     + `${s} .shop-dier-sizes legend{font-size:14px;font-weight:600;margin-bottom:10px;padding:0}`
@@ -213,15 +217,16 @@ export function dierCss(s) {
     + `@media (max-width:640px){${s} .shop-pro-sortbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}`
     + `${s} .shop-pro-sortbar::-webkit-scrollbar{display:none}${s} .shop-pro-sortlabel,${s} .shop-pro-total{display:none}`
     + `${s} .shop-pro-sort{flex:none;height:44px;white-space:nowrap}}`
-    + `@media (max-width:900px){${s} .shop-dier-stickybuy.is-on{display:flex;align-items:center;gap:14px;position:fixed;left:0;right:0;bottom:0;z-index:40;`
+    + (nieuw ? `@media (max-width:900px){${s}:has(.shop-dier-stickybuy.is-on) .shop-hulpknop{bottom:104px}${s} .shop-dier-stickybuy.is-on{display:flex;align-items:center;gap:14px;position:fixed;left:0;right:0;bottom:0;z-index:40;` : `@media (max-width:900px){${s} .shop-dier-stickybuy.is-on{display:flex;align-items:center;gap:14px;position:fixed;left:0;right:0;bottom:0;z-index:40;`)
     + 'padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--shop-bg);border-top:1px solid var(--shop-border);box-shadow:0 -6px 18px rgba(0,0,0,.06)}'
     + `${s} .shop-dier-stickybuy>span,${s} .shop-dier-stickybuy>a{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}`
     + `${s} .shop-dier-stickybuy>a{min-height:44px;justify-content:center;font-weight:600;color:var(--shop-primary)}`
-    + `${s} .shop-dier-stickybuy small{font-size:13px;color:var(--shop-muted);font-weight:400}${s} .shop-dier-stickybuy b{font-size:19px;font-variant-numeric:tabular-nums}`
+    + (nieuw ? `${s} .shop-dier-stickybuy small{margin-right:.2em;font-size:13px;color:var(--shop-muted);font-weight:400}${s} .shop-dier-stickybuy b{font-size:19px;font-variant-numeric:tabular-nums}` : `${s} .shop-dier-stickybuy small{font-size:13px;color:var(--shop-muted);font-weight:400}${s} .shop-dier-stickybuy b{font-size:19px;font-variant-numeric:tabular-nums}`)
     + `${s} .shop-dier-stickybuy button{flex:none;height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--shop-primary);color:var(--shop-button-text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}`
     + `body:has(${s} .shop-dier-stickybuy.is-on){padding-bottom:calc(72px + env(safe-area-inset-bottom))}}`
-    + `@media (max-width:800px){${s} .shop-dier-stickybuy.is-on{bottom:calc(62px + env(safe-area-inset-bottom));padding-bottom:10px;box-shadow:none}`
-    + `body:has(${s} .shop-dier-stickybuy.is-on){padding-bottom:0}${s}:has(.shop-dier-stickybuy.is-on) .shop-dier-footer{padding-bottom:calc(134px + env(safe-area-inset-bottom))}}`
+    + (nieuw ? `@media (max-width:800px){${s}:has(.shop-dier-stickybuy.is-on) .shop-dier-tabbar{display:none}`
+      + `body:has(${s} .shop-dier-stickybuy.is-on){padding-bottom:0}${s}:has(.shop-dier-stickybuy.is-on) .shop-dier-footer{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}` : `@media (max-width:800px){${s} .shop-dier-stickybuy.is-on{bottom:calc(62px + env(safe-area-inset-bottom));padding-bottom:10px;box-shadow:none}`
+      + `body:has(${s} .shop-dier-stickybuy.is-on){padding-bottom:0}${s}:has(.shop-dier-stickybuy.is-on) .shop-dier-footer{padding-bottom:calc(134px + env(safe-area-inset-bottom))}}`)
     + `${s} .shop-dier-addrow select{width:74px;height:54px;border:1px solid var(--shop-border);border-radius:999px;padding:0 14px;background:var(--shop-bg);color:var(--shop-text);font:inherit;font-size:16px}`
     + `${s} .shop-dier-add{flex:1;height:54px;border:0;border-radius:999px;background:var(--shop-primary);color:var(--shop-button-text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}`
     + `${s} .shop-dier-add:hover{background:color-mix(in srgb,var(--shop-primary) 86%,#000)}`
@@ -269,14 +274,14 @@ export function dierCss(s) {
 
     // ── Reviews, vragen en productrijen (gedeelde onderdelen, inline opgemaakt) in de stijl Dier ──
     + `${s} .shop-dier-more{border-top:1px solid var(--shop-border);padding-top:36px;margin-top:8px}`
-    + `${s} .shop-dier-more h2,${s} .shop-dier-more h3{${head}}`
-    + `${s} .shop-dier-more button{border-radius:999px!important;border:1.5px solid var(--shop-border)!important;background:transparent!important;padding:9px 18px!important;font:inherit!important;font-size:14px!important;font-weight:600!important;color:var(--shop-text)!important;cursor:pointer}`
-    + `${s} .shop-dier-more button:hover{border-color:var(--shop-text)!important}`
-    + `${s} .shop-wcard{flex:0 0 210px!important}`
-    + `${s} .shop-wcard-media{border-radius:14px;background:var(--shop-surface)!important}`
-    + `${s} .shop-wcard-media img{padding:0!important;object-fit:cover!important;mix-blend-mode:normal!important}`
-    + `${s} .shop-wcard-media+div{display:none!important}`
-    + `@media (max-width:640px){${s} .shop-wcard{flex-basis:160px!important}}`
+    + (nieuw ? '' : `${s} .shop-dier-more h2,${s} .shop-dier-more h3{${head}}`
+      + `${s} .shop-dier-more button{border-radius:999px!important;border:1.5px solid var(--shop-border)!important;background:transparent!important;padding:9px 18px!important;font:inherit!important;font-size:14px!important;font-weight:600!important;color:var(--shop-text)!important;cursor:pointer}`
+      + `${s} .shop-dier-more button:hover{border-color:var(--shop-text)!important}`
+      + `${s} .shop-wcard{flex:0 0 210px!important}`
+      + `${s} .shop-wcard-media{border-radius:14px;background:var(--shop-surface)!important}`
+      + `${s} .shop-wcard-media img{padding:0!important;object-fit:cover!important;mix-blend-mode:normal!important}`
+      + `${s} .shop-wcard-media+div{display:none!important}`
+      + `@media (max-width:640px){${s} .shop-wcard{flex-basis:160px!important}}`)
     + `${s} .shop-pro-faq-title{font-size:clamp(28px,3vw,42px)!important}`
     + `${s} .shop-pro-more,${s} .shop-pro-faq-tag,${s} .shop-pro-pill{font-size:12px!important;letter-spacing:.06em!important}${s} .shop-pro-more{min-height:44px}`
 
@@ -297,7 +302,7 @@ export function dierCss(s) {
     + 'font:inherit;font-size:15px;font-weight:600;color:var(--shop-text);cursor:pointer;min-width:0}'
     + `${s} .shop-dier-soorten button:hover{border-color:var(--shop-border)}${s} .shop-dier-soorten button[aria-pressed="true"]{border-color:var(--shop-primary)}`
     + `${s} .shop-dier-soort-img{display:block;width:min(92px,100%);aspect-ratio:1 / 1;border-radius:50%;overflow:hidden;background:${soft}}`
-    + `${s} .shop-dier-soort-img img{width:100%;height:100%;object-fit:cover;display:block}`
+    + (nieuw ? `${s} .shop-dier-soort-img:empty{display:none}${s} .shop-dier-soorten button:has(.shop-dier-soort-img:empty){justify-content:center;min-height:72px}${s} .shop-dier-soort-img img{width:100%;height:100%;object-fit:cover;display:block}` : `${s} .shop-dier-soort-img img{width:100%;height:100%;object-fit:cover;display:block}`)
     + `${s} .shop-dier-fases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}`
     + `${s} .shop-dier-fases button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:76px;padding:14px 18px;box-sizing:border-box;border-radius:22px;border:2px solid transparent;`
     + 'background:var(--shop-bg);font:inherit;color:var(--shop-text);text-align:left;cursor:pointer}'
@@ -326,15 +331,16 @@ export function dierCss(s) {
     + `${s} .shop-dier-pet-main .shop-dier-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}`
     + `${s} .shop-dier-grid-wait{min-height:380px;border-radius:28px;background:var(--shop-surface)}`
     + `${s} .shop-dier-refill{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:80px}`
+    + (nieuw ? `${s} .shop-dier-refill:not(:has(.shop-dier-refill-stock)){grid-template-columns:minmax(0,1fr)}@media (min-width:861px){${s} .shop-dier-refill:not(:has(.shop-dier-refill-stock)) .shop-dier-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}}` : '')
     + `${s} .shop-dier-refill-text{font-size:16px;line-height:1.55;color:var(--shop-muted);margin:-12px 0 12px;max-width:52ch}`
     + `${s} .shop-dier-refill-wait{min-height:260px}`
     + `${s} .shop-dier-plans{list-style:none;margin:0 0 8px;padding:0}`
-    + `${s} .shop-dier-plans a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:16px 0;border-top:1px solid var(--shop-border);color:var(--shop-text);text-decoration:none}`
+    + (nieuw ? `${s} .shop-dier-plans a{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-content:center;min-height:76px;gap:2px 18px;padding:16px 0;border-top:1px solid var(--shop-border);color:var(--shop-text);text-decoration:none}` : `${s} .shop-dier-plans a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:16px 0;border-top:1px solid var(--shop-border);color:var(--shop-text);text-decoration:none}`)
     + `${s} .shop-dier-plans li:last-child a{border-bottom:1px solid var(--shop-border)}`
     + `${s} .shop-dier-plans a:hover .shop-dier-plan-title{text-decoration:underline;text-underline-offset:3px}`
     + `${s} .shop-dier-plan-title{font-size:16px;font-weight:600}${s} .shop-dier-plan-every{font-size:14.5px;color:var(--shop-muted)}`
     + `${s} .shop-dier-plan-fit{font-size:13.5px;color:var(--shop-muted)}${s} .shop-dier-plan-fit.is-fit{color:#166534;font-weight:600}`
-    + `${s} .shop-dier-plan-price{grid-column:2;grid-row:1 / span 3;align-self:center;text-align:right;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}`
+    + (nieuw ? `${s} .shop-dier-plan-foto{grid-column:1;grid-row:1 / span 3;align-self:center;width:76px;height:76px;border-radius:16px;overflow:hidden;background:var(--shop-surface)}${s} .shop-dier-plan-foto img{width:100%;height:100%;box-sizing:border-box;padding:6px;object-fit:contain;mix-blend-mode:multiply;display:block}${s} .shop-dier-plans a>:not(.shop-dier-plan-foto,.shop-dier-plan-price){grid-column:2}${s} .shop-dier-plan-price{grid-column:3;grid-row:1 / span 3;align-self:center;text-align:right;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}` : `${s} .shop-dier-plan-price{grid-column:2;grid-row:1 / span 3;align-self:center;text-align:right;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}`)
     + `${s} .shop-dier-plan-price small{display:block;font-size:12.5px;font-weight:600;color:#166534}`
     + `${s} .shop-dier-refill-stock{background:var(--shop-surface);border-radius:32px;padding:26px 26px 18px}${s} .shop-dier-refill-stock .shop-dier-h2{margin-bottom:12px}`
     + `${s} .shop-dier-muted{font-size:15px;line-height:1.6;color:var(--shop-muted);margin:0 0 8px}`
@@ -358,23 +364,24 @@ export function dierCss(s) {
     + `${s} .shop-dier-passport-img{width:72px;height:72px}${s} .shop-dier-passport-title{font-size:28px}`
     + `${s} .shop-dier-refill-stock{margin:0 -8px;padding:20px 16px 12px;border-radius:28px}${s} .shop-dier-plan-price{font-size:16px}}`
 
-    // ── Vragen als kaartjes, nieuwsbrief als groene kaart, "Alle producten" als brede balk ──
-    + `@media (min-width:861px){${s} .shop-pro-faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}}`
+    // ── Vragen als lijst met lijnen, nieuwsbrief als kaart in de hoofdkleur, "Alle producten" als brede balk ──
+    + (nieuw ? `${s} .shop-pro-faq{padding-inline:16px}@media (min-width:861px){${s} .shop-pro-faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}}` : `@media (min-width:861px){${s} .shop-pro-faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}}`)
     + `${s} .shop-pro-faq-intro .shop-pro-more{border-top:0;padding:0 20px;margin-top:22px;display:inline-flex;min-height:46px;border-radius:999px;border:1.5px solid var(--shop-text);color:var(--shop-text);`
     + 'letter-spacing:0!important;text-transform:none;font-size:15px!important;font-weight:600}'
     + `${s} .shop-pro-faq-intro .shop-pro-more:hover{background:var(--shop-text);color:var(--shop-bg)}`
-    + `${s} .shop-pro-faq-list{border-top:0;display:flex;flex-direction:column;gap:10px}`
-    + `${s} .shop-pro-faq-item{border-bottom:0;background:var(--shop-surface);border-radius:24px;padding:0 22px}`
+    + (nieuw ? `${s} .shop-pro-faq-list{border-top:1px solid var(--shop-border)}`
+      + `${s} .shop-pro-faq-item{border-bottom:1px solid var(--shop-border)}` : `${s} .shop-pro-faq-list{border-top:0;display:flex;flex-direction:column;gap:10px}`
+      + `${s} .shop-pro-faq-item{border-bottom:0;background:var(--shop-surface);border-radius:24px;padding:0 22px}`)
     + `${s} .shop-pro-faq-q{align-items:center;padding:18px 0;min-height:64px;box-sizing:border-box}`
     + `${s} .shop-pro-faq-q span:first-child{font-family:var(--shop-font-body);font-size:17px;font-weight:600;letter-spacing:0;line-height:1.35}`
-    + `${s} .shop-pro-faq-tag{position:relative;width:36px;height:36px;border-radius:50%;background:var(--shop-bg);color:transparent!important;overflow:hidden;text-indent:100%;white-space:nowrap}`
+    + (nieuw ? `${s} .shop-pro-faq-tag{position:relative;width:36px;height:36px;border-radius:50%;background:var(--shop-surface);color:transparent!important;overflow:hidden;text-indent:100%;white-space:nowrap}` : `${s} .shop-pro-faq-tag{position:relative;width:36px;height:36px;border-radius:50%;background:var(--shop-bg);color:transparent!important;overflow:hidden;text-indent:100%;white-space:nowrap}`)
     + `${s} .shop-pro-faq-tag::before,${s} .shop-pro-faq-tag::after{content:"";position:absolute;left:11px;right:11px;top:17px;height:2px;border-radius:2px;background:var(--shop-text)}`
     + `${s} .shop-pro-faq-tag::after{transform:rotate(90deg);transition:transform .2s}`
     + `${s} .shop-pro-faq-q[aria-expanded="true"] .shop-pro-faq-tag{background:var(--shop-primary)}`
     + `${s} .shop-pro-faq-q[aria-expanded="true"] .shop-pro-faq-tag::before,${s} .shop-pro-faq-q[aria-expanded="true"] .shop-pro-faq-tag::after{background:var(--shop-button-text)}`
     + `${s} .shop-pro-faq-q[aria-expanded="true"] .shop-pro-faq-tag::after{transform:rotate(0deg)}`
     + `${s} .shop-pro-faq-a{padding:0 0 20px;font-size:15.5px;line-height:1.65}`
-    + `${s} .shop-pro-news{width:min(var(--shop-max),calc(100% - 32px));margin:24px auto 0;box-sizing:border-box;border-radius:36px}${s} .shop-pro-news::before{content:none}`
+    + (nieuw ? `${s} .shop-pro-news{width:calc(min(var(--shop-max),100%) - 32px);margin:24px auto 0;box-sizing:border-box;border-radius:36px}${s} .shop-pro-news::before{content:none}` : `${s} .shop-pro-news{width:min(var(--shop-max),calc(100% - 32px));margin:24px auto 0;box-sizing:border-box;border-radius:36px}${s} .shop-pro-news::before{content:none}`)
     + `${s} .shop-pro-news-inner{max-width:none;padding:clamp(28px,5vw,60px) clamp(22px,5vw,64px)}`
     + `${s} .shop-pro-news-title{font-size:clamp(28px,3.2vw,42px)!important;line-height:1.1}`
     + `${s} .shop-pro-news input[type="email"]{height:52px;font-size:16px}${s} .shop-pro-news button[type="submit"]{height:52px}`
@@ -383,7 +390,7 @@ export function dierCss(s) {
     + 'background:var(--shop-surface);color:var(--shop-text);font-size:18px;font-weight:600;text-decoration:none;border:0}'
     + `${s} .shop-home-all .shop-btn::after{content:"";flex:none;width:44px;height:44px;border-radius:50%;background:var(--shop-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat 50% 50%/20px 20px}`
     + `${s} .shop-home-all .shop-btn:hover{background:color-mix(in srgb,var(--shop-primary) 12%,var(--shop-surface))}`
-    + `@media (max-width:640px){${s} .shop-pro-faq{gap:24px}${s} .shop-pro-faq-item{padding:0 18px;border-radius:22px}${s} .shop-pro-faq-q span:first-child{font-size:16px}`
+    + (nieuw ? `@media (max-width:640px){${s} .shop-pro-faq{gap:24px}${s} .shop-pro-faq-q span:first-child{font-size:16px}` : `@media (max-width:640px){${s} .shop-pro-faq{gap:24px}${s} .shop-pro-faq-item{padding:0 18px;border-radius:22px}${s} .shop-pro-faq-q span:first-child{font-size:16px}`)
     + `${s} .shop-pro-news{width:calc(100% - 16px);border-radius:28px}${s} .shop-home-all{padding:0 8px}${s} .shop-home-all .shop-btn{min-height:64px;padding-left:22px;font-size:17px}}`
 
     // ── Rijen om door te vegen: altijd een eigen scrollvak, nooit breder dan de pagina ──
@@ -404,27 +411,43 @@ export function dierCss(s) {
     + `${s} main{min-height:100vh}`
 
     // ── Footer ──
-    + `${s} .shop-dier-footer{background:var(--shop-primary);color:color-mix(in srgb,var(--shop-button-text) 80%,transparent);margin-top:80px;font-size:14.5px}`
-    + `${s} .shop-dier-footer{border-radius:40px 40px 0 0}${s} .shop-dier-footer-name{font-size:34px!important;letter-spacing:-.02em}`
-    + `${s} .shop-dier-footer-cats ul{display:flex;flex-wrap:wrap;gap:8px}`
-    + `${s} .shop-dier-footer .shop-dier-footer-cats li a{padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--shop-button-text) 10%,transparent);color:var(--shop-button-text);font-weight:600}`
-    + `${s} .shop-dier-footer .shop-dier-footer-cats li a:hover{background:var(--shop-button-text);color:var(--shop-primary);text-decoration:none}`
-    + `${s} .shop-dier-footer a,${s} .shop-dier-footer button{color:inherit}`
-    + `${s} .shop-dier-footer-main{max-width:var(--shop-max);margin:0 auto;padding:60px 16px 40px;box-sizing:content-box;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(auto-fit,minmax(150px,1fr));gap:36px}`
-    + `${s} .shop-dier-footer-name{${head};font-size:28px;color:var(--shop-button-text);margin:0 0 12px}`
+    // Voettekst: licht, op de kleur van de vlakken, met een lijn in de hoofdkleur; de naam van de winkel groot over de volle breedte.
+    + (nieuw ? `${s} .shop-dier-footer{background:var(--shop-surface);color:var(--shop-text);margin-top:80px;border-top:6px solid var(--shop-primary);font-size:14.5px}`
+      + `${s} .shop-dier-footer a,${s} .shop-dier-footer button{color:inherit}${s} .shop-dier-footer :is(select,.shop-donker-knop){background:transparent!important;color:var(--shop-text)!important;border:1px solid color-mix(in srgb,var(--shop-text) 45%,var(--shop-surface))!important}`
+      + `${s} .shop-dier-footer-main{max-width:var(--shop-max);margin:0 auto;padding:60px 16px 40px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(auto-fit,minmax(150px,1fr));gap:36px}`
+      + `${s} .shop-dier-footer-name{${head};font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}` : `${s} .shop-dier-footer{background:var(--shop-primary);color:color-mix(in srgb,var(--shop-button-text) 80%,transparent);margin-top:80px;font-size:14.5px}`
+      + `${s} .shop-dier-footer{border-radius:40px 40px 0 0}${s} .shop-dier-footer-name{font-size:34px!important;letter-spacing:-.02em}`
+      + `${s} .shop-dier-footer-cats ul{display:flex;flex-wrap:wrap;gap:8px}`
+      + `${s} .shop-dier-footer .shop-dier-footer-cats li a{padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--shop-button-text) 10%,transparent);color:var(--shop-button-text);font-weight:600}`
+      + `${s} .shop-dier-footer .shop-dier-footer-cats li a:hover{background:var(--shop-button-text);color:var(--shop-primary);text-decoration:none}`
+      + `${s} .shop-dier-footer a,${s} .shop-dier-footer button{color:inherit}`
+      + `${s} .shop-dier-footer-main{max-width:var(--shop-max);margin:0 auto;padding:60px 16px 40px;box-sizing:content-box;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(auto-fit,minmax(150px,1fr));gap:36px}`
+      + `${s} .shop-dier-footer-name{${head};font-size:28px;color:var(--shop-button-text);margin:0 0 12px}`)
     + `${s} .shop-dier-footer-about p{line-height:1.6;margin:0 0 16px;max-width:38ch}`
     + `${s} .shop-dier-footer address{font-style:normal;display:grid;gap:4px}${s} .shop-dier-footer address a{text-decoration:none}`
-    + `${s} .shop-dier-footer h2{font-size:14px;font-weight:600;color:var(--shop-button-text);margin:4px 0 14px;font-family:var(--shop-font-body);letter-spacing:0}`
+    + (nieuw ? `${s} .shop-dier-footer h2{font-size:14px;font-weight:600;margin:4px 0 14px;font-family:var(--shop-font-body);letter-spacing:0}` : `${s} .shop-dier-footer h2{font-size:14px;font-weight:600;color:var(--shop-button-text);margin:4px 0 14px;font-family:var(--shop-font-body);letter-spacing:0}`)
     + `${s} .shop-dier-footer ul{list-style:none;margin:0;padding:0}${s} .shop-dier-footer li{margin:0}`
     + `${s} .shop-dier-footer li a,${s} .shop-dier-footer address a,${s} .shop-dier-legal a,${s} .shop-dier-legal button{display:inline-flex;align-items:center;min-height:44px}`
     + `${s} .shop-dier-footer select{font-size:16px!important;min-height:44px}`
-    + `${s} .shop-dier-footer li a{text-decoration:none}${s} .shop-dier-footer a:hover{color:var(--shop-button-text);text-decoration:underline}`
-    + `${s} .shop-dier-footer-bottom{max-width:var(--shop-max);margin:0 auto;padding:20px 16px 30px;box-sizing:content-box;border-top:1px solid color-mix(in srgb,var(--shop-button-text) 16%,transparent);`
+    + (nieuw ? `${s} .shop-dier-footer li a{text-decoration:none}${s} .shop-dier-footer a:hover{text-decoration:underline}`
+      + `${s} .shop-dier-footer-bottom{max-width:var(--shop-max);margin:0 auto;padding:20px 16px 30px;box-sizing:border-box;border-top:1px solid color-mix(in srgb,var(--shop-text) 18%,var(--shop-surface));` : `${s} .shop-dier-footer li a{text-decoration:none}${s} .shop-dier-footer a:hover{color:var(--shop-button-text);text-decoration:underline}`
+      + `${s} .shop-dier-footer-bottom{max-width:var(--shop-max);margin:0 auto;padding:20px 16px 30px;box-sizing:content-box;border-top:1px solid color-mix(in srgb,var(--shop-button-text) 16%,transparent);`)
     + 'display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:13px}'
-    + `${s} .shop-dier-pay{display:flex;flex-wrap:wrap;gap:6px}${s} .shop-dier-pay li{margin:0;border:1px solid color-mix(in srgb,var(--shop-button-text) 30%,transparent);border-radius:6px;padding:3px 8px;font-size:12px}`
+    + (nieuw ? `${s} .shop-dier-pay{display:flex;flex-wrap:wrap;gap:6px}${s} .shop-dier-pay li{margin:0;border:1px solid color-mix(in srgb,var(--shop-text) 30%,transparent);border-radius:6px;padding:3px 8px;font-size:12px}` : `${s} .shop-dier-pay{display:flex;flex-wrap:wrap;gap:6px}${s} .shop-dier-pay li{margin:0;border:1px solid color-mix(in srgb,var(--shop-button-text) 30%,transparent);border-radius:6px;padding:3px 8px;font-size:12px}`)
     + `${s} .shop-dier-legal{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}${s} .shop-dier-legal button{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}`
     + `${s} .shop-dier-footer-settings{margin-left:auto;display:flex;gap:8px;align-items:center}`
-    + `@media (max-width:700px){${s} .shop-dier-footer{border-radius:28px 28px 0 0;margin-top:56px}${s} .shop-dier-footer-about{order:-2}${s} .shop-dier-footer-cats{grid-column:1 / -1;order:-1}}`
+    + (nieuw ? `@media (max-width:700px){${s} .shop-dier-footer{margin-top:56px}}@media (max-width:800px){${s} .shop-retourbalk{bottom:calc(62px + env(safe-area-inset-bottom))!important}}` : `@media (max-width:700px){${s} .shop-dier-footer{border-radius:28px 28px 0 0;margin-top:56px}${s} .shop-dier-footer-about{order:-2}${s} .shop-dier-footer-cats{grid-column:1 / -1;order:-1}}`)
     + `@media (max-width:700px){${s} .shop-dier-footer-main{grid-template-columns:1fr 1fr;padding:44px 16px 28px;gap:28px 20px}${s} .shop-dier-footer-about{grid-column:1 / -1}`
     + `${s} .shop-dier-footer-bottom{padding:18px 16px 26px}${s} .shop-dier-footer-settings{margin-left:0}}`;
 }
+
+// Binnenpagina's en rijen in de stijl Dier (waarden voor front/vormCss.js): het overzicht is een dierenpas met een
+// gekleurde kopstrook, de rest zijn lijsten met lijnen in plaats van losse kaarten.
+export const dierVorm = (s) => vormWaarden(s, {
+  'kop-letter': 0.52, kop: 'clamp(36px,4.8vw,66px)', 'kop-dik': 600, 'kop-spatie': '-.03em', 'kop-regel': 1, kop2: 'clamp(22px,2vw,28px)', 'kop2-dik': 600, 'kop2-spatie': '-.015em',
+  'vlak-rand': '1.5px solid var(--shop-border)', 'vlak-hoek': '20px', bon: 'color-mix(in srgb,var(--shop-bg) 40%,#fff)', 'bon-rand': '1.5px solid var(--shop-primary)', 'bon-hoek': '20px',
+  veld: 'color-mix(in srgb,var(--shop-bg) 40%,#fff)', 'veld-hoek': '12px', 'veld-hoog': '50px', 'knop-hoek': '999px', 'knop-hoog': '52px',
+  'foto-hoek': '14px', 'foto-lucht': 0, 'foto-pas': 'cover', 'foto-meng': 'normal', 'merk-hoek': '6px',
+})
+  + `${s} .shop-bonkop{margin:calc(-1 * var(--v-bon-pad)) calc(-1 * var(--v-bon-pad)) 16px;padding:16px var(--v-bon-pad) 15px;background:var(--shop-primary);color:var(--shop-button-text);border-radius:17px 17px 0 0}`
+  + `${s} .shop-stap>.shop-kop2::before{color:var(--shop-accent)}`;

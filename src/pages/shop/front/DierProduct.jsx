@@ -19,7 +19,7 @@ import { CmsBlocks } from './CmsViews';
 import { ShopLook } from './proKit';
 import { ProIcon } from './ProIcons';
 import { merchantHidden } from '../merchantVisibility';
-import { tShop } from './shopTexts';
+import { tShop, winkelWoord } from './shopTexts';
 import { deliveryText as estimateText, returnCheckText } from '../levering';
 import { productAlt } from '../legal/a11y';
 import { ReportLink } from '../legal/LegalPages';
@@ -240,7 +240,7 @@ export function DierProductView(props) {
             <select aria-label={tNL("Aantal")} value={qty} onChange={(e) => setQty(Number(e.target.value))}>
               {Array.from({ length: maxQty }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
             </select>
-            <button type="button" className="shop-dier-add" onClick={addAndKeep}>{tNL("In winkelwagen")}</button>
+            <button type="button" className="shop-dier-add" onClick={addAndKeep}>{winkelWoord("In winkelwagen")}</button>
           </div>
           <Err text={err} />
           {msg && <div role="status" className="shop-dier-msg">{msg} <a href={`${root}/winkelwagen`} onClick={nav(go, '/winkelwagen')}>{tNL("Naar winkelwagen")}</a></div>}
@@ -303,7 +303,7 @@ export function DierProductView(props) {
         {msg
           ? <a href={`${root}/winkelwagen`} onClick={nav(go, '/winkelwagen')} tabIndex={barOn ? 0 : -1}>{tNL("Naar winkelwagen")}</a>
           : <span>{shown?.size && !from && <small>{shown.size}</small>}<b>{from && <small>{tNL("vanaf")} </small>}{eur(price)}</b></span>}
-        <button type="button" onClick={barBuy} tabIndex={barOn ? 0 : -1}>{needsChoice ? (byWeight ? tNL("Kies de inhoud") : tNL("Kies een maat")) : tNL("In winkelwagen")}</button>
+        <button type="button" onClick={barBuy} tabIndex={barOn ? 0 : -1}>{needsChoice ? (byWeight ? tNL("Kies de inhoud") : tNL("Kies een maat")) : winkelWoord("In winkelwagen")}</button>
       </div>
     </div>
   );

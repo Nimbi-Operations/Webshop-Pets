@@ -1,5 +1,5 @@
 // Stijl Dier (layout 'dier', dierbenodigdheden): pure hulpjes voor kaarten, productpagina en categoriekop.
-// Geen API-verzoeken, geen DOM: los te testen (dierKit.test.js). Gegevens komen uit wat het product al heeft:
+// Geen API-verzoeken, geen DOM: los te testen. Gegevens komen uit wat het product al heeft:
 // de categorie (Hond > Droogvoer), de maten (inhoud: "2 kg", "6 x 400 g") en kenmerken uit de feed
 // (levensfase, rasgrootte, smaak, samenstelling, analytische_bestanddelen, voedingsadvies).
 

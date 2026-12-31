@@ -8,11 +8,14 @@
 // Het profiel en de voorraad blijven op het apparaat (dierProfiel.js). Opmaak: front/dierCss.js.
 
 import React, { useContext, useEffect, useId, useMemo, useState } from 'react';
+import { fotoSoort } from './fotoSoort';
 import { tNL, tNLt } from '../../../i18n/tNL';
-import { ShopLook } from './proKit';
+import { ShopLook, productImg, thumbImg } from './proKit';
 import { safeImg } from './themeKit';
 import { DierProductGrid } from './DierCards';
 import { attr, parseFeeding, feedingFor, everyLabel, planVariant, weightKg, sizedSrc } from './dierKit';
+import { euro } from './geld';
+import { kies, nieuw } from './vorm'; // vorige of nieuwe vorm van de winkel
 import { SOORTEN, soortOf, soortLabel, faseLabel, faseHint, petName, sizeClass, sizeLabel, useDierProfiel, useStock, usePetFits,
   addStock, removeStock, daysLeft, planFit } from './dierProfiel';
 
@@ -196,7 +199,7 @@ function gramsFor(product, p) {
 /** Sectie refill: vaste levering en bijna op. */
 export function RefillSection({ s, api, root, go }) {
   const look = useContext(ShopLook) || {};
-  const eur = look.money || ((n) => `€ ${Number(n).toFixed(2)}`);
+  const eur = kies(look.money || ((n) => `€ ${Number(n).toFixed(2)}`), look.money || euro);
   const [p] = useDierProfiel(root);
   const stock = useStock(root);
   const [plans, setPlans] = useState(null);
@@ -244,6 +247,7 @@ export function RefillSection({ s, api, root, go }) {
             {rows.map((r) => (
               <li key={r.pl.handle}>
                 <a href={`${root}/abonnementen?plan=${enc(r.pl.handle)}`} onClick={nav(go, `/abonnementen?plan=${enc(r.pl.handle)}`)}>
+                  {nieuw() && (<span className="shop-dier-plan-foto">{productImg(r.product.images?.[0]) && <img onLoad={fotoSoort} {...thumbImg(productImg(r.product.images[0]), 76)} alt="" width="76" height="76" loading="lazy" decoding="async" />}</span>)}
                   <span className="shop-dier-plan-title">{r.product.title}</span>
                   <span className="shop-dier-plan-every">{everyLabel(r.pl.interval_count, r.pl.interval_unit)}{r.size ? `, ${r.size.replace(/ /g, '\u00a0')}` : ''}</span>
                   {r.fit && who && <span className={`shop-dier-plan-fit${r.fit.fits ? ' is-fit' : ''}`}>{r.fit.fits ? tNLt`Past bij ${who}, gaat ${r.fit.days} dagen mee` : tNLt`Gaat bij ${who} ongeveer ${r.fit.days} dagen mee`}</span>}
@@ -255,7 +259,33 @@ export function RefillSection({ s, api, root, go }) {
         )}
         <a className="shop-dier-link" href={`${root}/abonnementen`} onClick={nav(go, '/abonnementen')}>{tNL("Alle vaste leveringen")}</a>
       </div>
-      <div className="shop-dier-refill-stock">
+      {nieuw() ? sorted.length > 0 && (
+        <div className="shop-dier-refill-stock">
+          <h2 className="shop-dier-h2">{tNL("Bijna op")}</h2>
+          <ul className="shop-dier-stock">
+            {sorted.map((it) => {
+              const left = daysLeft(it);
+              const total = Math.max(1, Math.floor((it.kg * 1000) / it.gpd));
+              return (
+                <li key={it.ref} data-low={left <= 7 ? '1' : undefined}>
+                  <div className="shop-dier-stock-top">
+                    <a href={it.path ? `${root}${it.path}` : root || '/'} onClick={nav(go, it.path || '/')}>{it.title}</a>
+                    <button type="button" className="shop-dier-x" aria-label={tNLt`${it.title} uit de lijst halen`} onClick={() => removeStock(root, it.ref)}>×</button>
+                  </div>
+                  <span className="shop-dier-stock-meta">{tNLt`${it.size}, ${it.gpd} gram per dag`}</span>
+                  <span className="shop-dier-meter" aria-hidden="true"><span style={{ width: `${Math.round((left / total) * 100)}%` }} /></span>
+                  <div className="shop-dier-stock-foot">
+                    <b>{left === 0 ? tNL("Waarschijnlijk op") : left === 1 ? tNL("Nog ongeveer 1 dag") : tNLt`Nog ongeveer ${left} dagen`}</b>
+                    <button type="button" className="shop-dier-btn" disabled={busy === it.ref} onClick={() => reorder(it)}>{tNL("Opnieuw bestellen")}</button>
+                  </div>
+                  {done === it.ref && <p role="status" className="shop-dier-msg">{tNL("In je winkelwagen gelegd.")} <a href={`${root}/winkelwagen`} onClick={nav(go, '/winkelwagen')}>{tNL("Naar winkelwagen")}</a></p>}
+                  {done === `fout:${it.ref}` && <p role="alert" className="shop-dier-err">{tNL("Dit lukte niet. Probeer het via de productpagina.")}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : <div className="shop-dier-refill-stock">
         <h2 className="shop-dier-h2">{tNL("Bijna op")}</h2>
         {sorted.length === 0 ? <p className="shop-dier-muted">{tNL("Leg je voer in de winkelwagen, dan houdt de winkel hier bij wanneer het ongeveer op is. Dit blijft op dit apparaat.")}</p> : (
           <ul className="shop-dier-stock">
@@ -281,7 +311,7 @@ export function RefillSection({ s, api, root, go }) {
             })}
           </ul>
         )}
-      </div>
+      </div>}
     </section>
   );
 }
